@@ -2,7 +2,6 @@ import * as THREE from "three";
 import * as CANNON from "cannon-es";
 import * as TWEEN from "@tweenjs/tween.js";
 import { createNoise2D } from "simplex-noise";
-import raindropImage from "./raindrop.png";
 
 
 class ThreeJSContainer {
@@ -294,7 +293,7 @@ class ThreeJSContainer {
             rainPositions[i * 3 + 2] = (Math.random() - 0.5) * rainRangeXZ;
         }
         rainGeometry.setAttribute("position", new THREE.BufferAttribute(rainPositions, 3));
-        const rainTexture = new THREE.TextureLoader().load(raindropImage);
+        const rainTexture = new THREE.TextureLoader().load("./raindrop.png");
         const rainMaterial = new THREE.PointsMaterial({
             size: 0.6,
             map: rainTexture,
